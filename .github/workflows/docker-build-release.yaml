@@ -81,3 +81,20 @@ jobs:
             ${{ env.dockerhub_repository }}:${{ steps.release.outputs.tag }}
             ${{ env.dockerhub_repository }}:latest
           labels: org.kutt.base-digest=${{ steps.base.outputs.digest }}
+      -
+        name: Mail notification
+        if: success() && (github.event_name != 'schedule' || steps.base.outputs.changed == 'true')
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.MAIL_SERVER }}
+          server_port: 587
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: "kofl007/kutt:${{ steps.release.outputs.tag }} rebuilt (${{ github.event_name }})"
+          to: ${{ secrets.MAIL_TO }}
+          from: GitHub Actions <${{ secrets.MAIL_USERNAME }}>
+          body: |
+            New image pushed to Docker Hub.
+            Tags: ${{ env.dockerhub_repository }}:${{ steps.release.outputs.tag }}, ${{ env.dockerhub_repository }}:latest
+            Base image digest: ${{ steps.base.outputs.digest }}
+            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
