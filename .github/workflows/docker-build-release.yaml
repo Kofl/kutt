@@ -92,7 +92,7 @@ jobs:
           password: ${{ secrets.MAIL_PASSWORD }}
           subject: "kofl007/kutt:${{ steps.release.outputs.tag }} rebuilt (${{ github.event_name }})"
           to: ${{ secrets.MAIL_TO }}
-          from: GitHub Actions <${{ secrets.MAIL_USERNAME }}>
+          from: GitHub Actions <${{ secrets.MAIL_FROM }}>
           body: |
             New image pushed to Docker Hub.
             Tags: ${{ env.dockerhub_repository }}:${{ steps.release.outputs.tag }}, ${{ env.dockerhub_repository }}:latest
