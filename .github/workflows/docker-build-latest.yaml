@@ -73,7 +73,7 @@ jobs:
           password: ${{ secrets.MAIL_PASSWORD }}
           subject: "kofl007/kutt:${{ env.dockerhub_tag }} rebuilt (${{ github.event_name }})"
           to: ${{ secrets.MAIL_TO }}
-          from: GitHub Actions <${{ secrets.MAIL_USERNAME }}>
+          from: GitHub Actions <${{ secrets.MAIL_FROM }}>
           body: |
             New image pushed to Docker Hub.
             Tag: ${{ env.dockerhub_repository }}:${{ env.dockerhub_tag }}
